@@ -1,0 +1,179 @@
+/* ============================================================
+   GLOBAL STYLES & LEAFLET LAYOUT FIXES
+   ============================================================ */
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    position: relative;
+    display: block !important;
+}
+
+/* ============================================================
+   MAP CONTAINER
+   ============================================================ */
+
+#map {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100% !important;
+    background: #000 !important;
+    z-index: 1;
+}
+
+/* Fix Leaflet's right-side control container to use Flexbox.
+   This guarantees that stacked panels push each other cleanly! */
+.leaflet-top.leaflet-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Uniform gap between Leaflet layers control and your resource panel */
+    max-height: 95vh;
+    padding-top: 10px;
+}
+
+/* ============================================================
+   DYNAMIC RESOURCE FILTER PANEL
+   ============================================================ */
+
+#resourceFilters {
+    /* REMOVED: All absolute position, top, and right parameters */
+    width: max-content;
+    min-width: 140px;
+    max-width: 250px;
+    height: auto;
+
+    background: rgba(30, 30, 30, 0.95);
+    padding: 10px;
+    border-radius: 6px;
+    color: white;
+
+    overflow-y: visible;
+    overflow-x: hidden;
+    resize: none;
+    
+    /* THE FIX: Standardize box sizing to prevent content clipping */
+    box-sizing: border-box;
+    margin: 0 !important; 
+    
+    /* Initial state hidden so JS can safely handle the lifecycle mount toggle */
+    display: none; 
+}
+
+/* FIXED: Allow Leaflet to force block formatting when the element is added as an active control */
+#resourceFilters.leaflet-control {
+    display: block !important;
+}
+
+#filterHeader {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#filterButtons {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+#deepOreLabel {
+    font-weight: bold;
+    margin: 6px 0 4px 0;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+#resourceFilters #filterCheckboxes label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   LEAFLET NATIVE CONTROL CUSTOMIZATION
+   ============================================================ */
+
+.leaflet-control-layers {
+    background: rgba(30, 30, 30, 0.95) !important;
+    color: white !important;
+    border-radius: 6px !important;
+    padding: 10px !important;
+    border: none !important;
+    margin: 0 !important; /* Reset layout margins for Flexbox control */
+}
+
+.leaflet-control-layers-base label,
+.leaflet-control-layers-overlays label {
+    color: white !important;
+}
+
+.leaflet-control-layers-base span,
+.leaflet-control-layers-overlays span {
+    color: white !important;
+}
+
+.leaflet-control-layers input[type="checkbox"] {
+    accent-color: #ff4444 !important;
+}
+
+.leaflet-control-layers-overlays input[type="checkbox"],
+.leaflet-control-layers-base input[type="checkbox"] {
+    all: revert !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin-right: 6px !important;
+    cursor: pointer !important;
+    accent-color: #ff4444 !important;
+    flex-shrink: 0 !important;
+}
+
+.leaflet-marker-icon {
+    transform-origin: center;
+}
+
+/* ============================================================
+   PROSPECT SELECTOR INTERFACE
+   ============================================================ */
+
+#prospectSelector {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 9999;
+    background: rgba(30, 30, 30, 0.95);
+    padding: 10px;
+    border-radius: 6px;
+    color: white;
+    width: 260px;
+}
+
+#prospectSelector label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#prospectSelect {
+    width: 100%;
+    padding: 6px;
+    margin-top: 6px;
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 4px;
+}
+
+#trackingStatus {
+    margin-top: 6px;
+    color: #fff;
+    font-size: 14px;
+}

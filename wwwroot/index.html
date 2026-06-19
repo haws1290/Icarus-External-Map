@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Cache-Control" content="no-store" />
+
+    <meta charset="utf-8" />
+    <title>Icarus Map</title>
+    <link rel="stylesheet" href="leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ================================
+         PROSPECT DROPDOWN (NEW)
+         ================================ -->
+    <div id="prospectSelector">
+    <label for="prospectSelect">Select Prospect:</label><br>
+    <select id="prospectSelect"></select>
+
+    <!-- TRACKING STATUS (TOP LEFT CORNER) -->
+    <div id="trackingStatus">
+        Tracking: <span id="trackingState">Inactive</span>
+    </div>
+    </div>
+
+    <!-- ================================
+         MAP
+         ================================ -->
+    <div id="map"></div>
+
+    <!-- ================================
+         RESOURCE FILTER PANEL
+         ================================ -->
+    <div id="resourceFilters">
+
+        <div id="filterHeader">Resource Filters</div>
+
+        <div id="filterButtons">
+            <button id="selectAll">Select all</button>
+            <button id="deselectAll">Deselect all</button>
+            <button id="toggleNull" style="display:none;">Toggle Null-Sector</button>
+        </div>
+
+        <div id="deepOreLabel">DEEP ORE VEINS</div>
+
+        <div id="filterCheckboxes"></div>
+
+    </div>
+
+    <script src="leaflet.js"></script>
+    <script src="map.js"></script>
+	<script src="leaflet.rotatedMarker.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: transparent;
+    }
+
+    #map {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    #resourceFilters {
+    display: none !important;
+    }
+
+    #map .leaflet-map-pane {
+    transition: transform 0.05s linear;
+    transform-origin: 50% 50%;
+    }
+
+
+</style>
+
+<!-- IMPORTANT: Match the main map's CSS path -->
+<link rel="stylesheet" href="leaflet.css" />
+<link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+
+<!-- Map container MUST exist before map.js loads -->
+<div id="map"></div>
+
+<!-- Load scripts AFTER the #map div -->
+<script src="leaflet.js"></script>
+<script src="leaflet.rotatedMarker.js"></script>
+<script src="map.js"></script>
+
+<script>
+console.log("MINIMAP LOADED. Waiting for messages...");
+window.chrome.webview.addEventListener("message", e => {
+    console.log("MINIMAP RECEIVED MESSAGE:", e.data);
+});
+
+document.addEventListener("readystatechange", () => {
+    if (document.readyState === "complete") {
+        window.chrome.webview.postMessage({ type: "minimapReady" });
+    }
+});
+
+
+</script>
+
+
+</body>
+</html>
